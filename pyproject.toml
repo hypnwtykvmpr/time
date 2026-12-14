@@ -24,8 +24,9 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
-Issues = "https://github.com/modelcontextprotocol/servers/issues"
+Repository = "https://github.com/hypnwtykvmpr/time"
+Upstream = "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
+Issues = "https://github.com/hypnwtykvmpr/time/issues"
 
 [project.scripts]
 mcp-server-time = "mcp_server_time:main"
@@ -54,3 +55,19 @@ source = ["src/mcp_server_time"]
 
 [tool.coverage.report]
 show_missing = true
+
+
+# Keep local environments and check output out of published source archives.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/.python-version",
+    "/Dockerfile",
+    "/LICENSE",
+    "/README.md",
+    "/UPSTREAM.json",
+    "/pyproject.toml",
+    "/server.json",
+    "/uv.lock",
+]

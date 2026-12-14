@@ -410,7 +410,15 @@ def create_server(local_tz: str) -> MCPServer:
                 description=f"IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, '{local_tz}', when omitted."
             ),
         ] = local_tz,
+        utc: Annotated[
+            bool,
+            Field(
+                description="Return UTC instead of the local or explicitly supplied timezone.",
+                strict=True,
+            ),
+        ] = False,
     ) -> TimeResult:
+        timezone = "UTC" if utc else timezone
         require("timezone", timezone)
         return time_server.get_current_time(timezone)
 
@@ -470,7 +478,15 @@ def create_server(local_tz: str) -> MCPServer:
         seconds_ago: Annotated[
             int, Field(description="Whole seconds before now", ge=0, strict=True)
         ] = 0,
+        utc: Annotated[
+            bool,
+            Field(
+                description="Return UTC instead of the local or explicitly supplied timezone.",
+                strict=True,
+            ),
+        ] = False,
     ) -> TimeResult:
+        timezone = "UTC" if utc else timezone
         require("timezone", timezone)
         return time_server.get_time_ago(
             timezone, days_ago, hours_ago, minutes_ago, seconds_ago
